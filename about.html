@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Maple Bee Wiki</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --text: #1b1b19; --muted: #6d6c65;
+    --border: #e3ded4; --accent: #a21330;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121211; --surface: #191918; --text: #eceae4; --muted: #9b998f;
+            --border: #2c2c29; --accent: #ff8b99; }
+  }
+  :root[data-theme="light"] { --bg: #fbfaf7; --surface: #ffffff; --text: #1b1b19; --muted: #6d6c65; --border: #e3ded4; --accent: #a21330; }
+  :root[data-theme="dark"] { --bg: #121211; --surface: #191918; --text: #eceae4; --muted: #9b998f; --border: #2c2c29; --accent: #ff8b99; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--serif); font-size: 17px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 2px; }
+  header {
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+  }
+  .inner {
+    max-width: 1140px; margin: 0 auto; padding: 0 24px; height: 56px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .brand {
+    font-family: var(--sans); font-size: 13px; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--text);
+  }
+  .brand em { font-style: normal; color: var(--muted); font-weight: 500; }
+  .inner a.back {
+    margin-left: auto; font-family: var(--sans); font-size: 13px; color: var(--muted);
+  }
+  main { max-width: 700px; margin: 0 auto; padding: 56px 24px 96px; }
+  h1 { font-size: 34px; line-height: 1.1; letter-spacing: -.02em; font-weight: 600; margin: 0 0 26px; }
+  p { margin: 0 0 18px; }
+  .small { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin-top: 40px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <span class="brand">Maple Bee <em>Wiki</em></span>
+    <a class="back" href="index.html">← Article</a>
+  </div>
+</header>
+<main>
+  <h1>About this wiki</h1>
+  <p>
+    The Maple Bee Wiki is a work of fiction. <i>Apis aceris</i> does not exist, has never existed,
+    and is not recognised by any taxonomic authority. There are no winter records from Honshu, no
+    field notes from Lake Ontario, and no bee that reverses its national flag.
+  </p>
+  <p>
+    The species is a joke that got a page, in the tradition of the
+    <a href="https://en.wikipedia.org/wiki/Drop_bear" target="_blank" rel="noopener">drop bear</a>
+    and the <a href="https://en.wikipedia.org/wiki/Haggis" target="_blank" rel="noopener">wild
+    haggis</a>: an animal everyone agrees is not real, described as though it were. The references
+    are invented, the journals are invented, and the authors are invented.
+  </p>
+  <p>
+    The illustration is a 128 × 128 pixel drawing. It is the only specimen.
+  </p>
+  <p class="small">Last updated 3 December 2026.</p>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  var stored = null;
+  try { stored = localStorage.getItem('mbw-theme'); } catch (e) {}
+  if (stored === 'light' || stored === 'dark') root.setAttribute('data-theme', stored);
+})();
+</script>
+</body>
+</html>
